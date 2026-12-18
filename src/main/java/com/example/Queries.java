@@ -119,18 +119,17 @@ public class Queries {
     }
 
     public static void printAverageTable(List<PlatformAverage> rows) {
-        System.out.println("Запрос 1. Средние глобальные продажи по платформам:");
-        System.out.println("SQL: " + SQL_AVERAGE_GLOBAL_SALES);
-        System.out.printf("%-10s %16s%n", "Платформа", "Средние продажи");
-        System.out.println("--------------------------------");
+        System.out.println("Запрос 1:");
+        System.out.println(SQL_AVERAGE_GLOBAL_SALES + ";");
         for (PlatformAverage row : rows) {
-            System.out.printf(Locale.US, "%-10s %16.2f%n", row.platform, row.averageSales);
+            System.out.printf(Locale.US, "%-10s %.2f%n", row.platform, row.averageSales);
         }
     }
 
     public static void printEurope2000(GameSales game) {
-        System.out.println("Запрос 2. Игра с самым высоким показателем продаж в Европе за 2000 год:");
-        System.out.println("SQL: " + SQL_BEST_EUROPE_2000);
+        System.out.println();
+        System.out.println("Запрос 2:");
+        System.out.println(SQL_BEST_EUROPE_2000 + ";");
         if (game == null) {
             System.out.println("Игра не найдена");
         } else {
@@ -140,8 +139,9 @@ public class Queries {
     }
 
     public static void printSportJapan(SportGame game) {
-        System.out.println("Запрос 3. Спортивная игра 2000–2006 годов с самыми высокими продажами в Японии:");
-        System.out.println("SQL: " + SQL_BEST_SPORT_JAPAN);
+        System.out.println();
+        System.out.println("Запрос 3:");
+        System.out.println(SQL_BEST_SPORT_JAPAN + ";");
         if (game == null) {
             System.out.println("Игра не найдена");
         } else {

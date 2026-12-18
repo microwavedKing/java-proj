@@ -150,22 +150,4 @@ public class Database {
 
         throw new SQLException("Не удалось получить id для " + value);
     }
-
-    public static void printStats(Connection connection) throws SQLException {
-        System.out.println("Таблицы БД: games, platforms, genres, publishers (3НФ)");
-        System.out.println("Всего записей в games: " + countRows(connection, "games"));
-        System.out.println("Платформ: " + countRows(connection, "platforms"));
-        System.out.println("Жанров: " + countRows(connection, "genres"));
-        System.out.println("Издателей: " + countRows(connection, "publishers"));
-    }
-
-    private static int countRows(Connection connection, String tableName) throws SQLException {
-        try (Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM " + tableName)) {
-            if (resultSet.next()) {
-                return resultSet.getInt(1);
-            }
-        }
-        return 0;
-    }
 }
