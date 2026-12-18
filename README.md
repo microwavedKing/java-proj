@@ -40,6 +40,7 @@ java-proj/
 │   ├── Queries.java                        # SQL-запросы и вывод результатов
 │   ├── Charts.java                         # построение диаграммы
 │   └── Main.java                           # точка входа, связывает все этапы
+├── src/test/java/com/example/            # JUnit-тесты всех классов
 ├── games.db                                # созданная база SQLite
 ├── charts/
 │   └── average_global_sales_by_platform.png
@@ -67,6 +68,12 @@ mvn compile exec:java
 3. сохраняет все игры и справочники в БД;
 4. выводит в консоль результаты трёх запросов;
 5. сохраняет диаграмму в `charts/average_global_sales_by_platform.png`.
+
+Запустить тесты (JUnit 5, лежат в `src/test/java/com/example/`):
+
+```bash
+mvn test
+```
 
 Пути можно передать аргументами (по умолчанию используются пути из корня проекта):
 
